@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><title>Навчання</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#0057b7">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0057b7;color:#fff;font:18px/1.5 system-ui,sans-serif}main{width:min(440px,calc(100vw - 40px))}h1{margin:0 0 10px}textarea,button{width:100%;font:inherit;padding:12px;border:0;border-radius:4px;box-sizing:border-box}button{margin-top:12px;background:#ffd700;color:#0b2450;font-weight:700;min-height:48px}</style></head>
-<body><main><h1>Навчання</h1><p id="m">Завантажую...</p><form id="f" hidden><label>Вставте своє посилання<textarea id="l" rows="4" autocapitalize="off" autocomplete="off"></textarea></label><button>Відкрити</button></form></main>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0057b7;color:#fff;font:18px/1.5 system-ui,sans-serif}main{width:min(440px,calc(100vw - 40px))}h1{margin:0 0 10px}textarea,button{width:100%;font:inherit;padding:12px;border:0;border-radius:4px;box-sizing:border-box}button{margin-top:12px;background:#ffd700;color:#0b2450;font-weight:700;min-height:48px}.r{width:84px;height:84px;border-radius:50%;margin:0 0 18px;border:2px solid #ffffff55;background:repeating-radial-gradient(circle,transparent 0 30%,#ffffff33 30% 32%),conic-gradient(transparent 0 70%,#ffd700 100%);animation:s 1.8s linear infinite}@keyframes s{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.r{animation:none}}</style></head>
+<body><main><div class="r" aria-hidden="true"></div><h1>Навчання</h1><p id="m">Завантажую...</p><form id="f" hidden><label>Вставте своє посилання<textarea id="l" rows="4" autocapitalize="off" autocomplete="off"></textarea></label><button>Відкрити</button></form></main>
 <script>
 try{if(/^android-app:/.test(document.referrer))sessionStorage.setItem('twa','1');window.TWA=!!sessionStorage.getItem('twa')}catch(e){}
-window.VER='e0dc7c5f61cd';
-(async()=>{const V='e0dc7c5f61cd',m=document.getElementById('m'),f=document.getElementById('f'),ask=t=>{m.textContent=t;f.hidden=false},SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
+window.VER='60d0167f21e1';
+(async()=>{const V='60d0167f21e1',m=document.getElementById('m'),f=document.getElementById('f'),ask=t=>{m.textContent=t;f.hidden=false},SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
 const rd=s=>{const x=/#?a-([\w-]+)/.exec(s||'');if(!x)return null;try{const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));return o.k?o:null}catch(e){return null}};
 let old=null;try{old=JSON.parse(localStorage.getItem('ta-net'))}catch(e){}
 f.onsubmit=e=>{e.preventDefault();const o=rd(document.getElementById('l').value);if(!o)return m.textContent='Це не те посилання. Попросіть командира надіслати його ще раз.';enter(o)};
@@ -21,7 +21,7 @@ function enter(n){if(n.c||!n.w){SS('ta-view',null);return go(n)}
  const cp=()=>navigator.clipboard.writeText(location.origin+location.pathname+'#a-'+btoa(JSON.stringify(n)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')).then(()=>{m.textContent='Скопійовано.'+(ios?' Тепер додайте іконку і вставте посилання в ній.':' Вставте посилання в Chrome.')},()=>{});
  if(wv||ios)b('Скопіювати посилання',cp);b(wv||ios?'Усе одно увійти тут':n.m?'Увійти на цьому пристрої':'Увійти на цьому телефоні',()=>{d.remove();go(n)},wv||ios)}
 // додаток: з пам'яті телефона або з мережі, з відсотками і продовженням після обриву
-async function app(){const C=await caches.open('ta-bin').catch(()=>null),f=V+'.bin',W=668953,use=async(name,r)=>{window.VER=name.slice(0,12);return new Uint8Array(await r.arrayBuffer())};
+async function app(){const C=await caches.open('ta-bin').catch(()=>null),f=V+'.bin',W=672843,use=async(name,r)=>{window.VER=name.slice(0,12);return new Uint8Array(await r.arrayBuffer())};
  let r=await C?.match(f).catch(()=>null);if(r)return use(f,r);
  const old=(await C?.keys().catch(()=>[])||[]).map(k=>k.url.split('/').pop()).filter(x=>/^[0-9a-f]{12}\.bin$/.test(x))[0],box=document.createElement('div');let stop=0,pick,parts=[],got=0;m.after(box);
  const say=()=>{m.textContent=`Завантажую ${Math.min(99,Math.floor(got/W*100))}%. Це один раз, далі відкриється одразу.`};say();
