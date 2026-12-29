@@ -4,15 +4,15 @@
 <body><main><h1>Навчання</h1><p id="m">Завантажую...</p><form id="f" hidden><label>Вставте своє посилання<textarea id="l" rows="4" autocapitalize="off" autocomplete="off"></textarea></label><button>Відкрити</button></form></main>
 <script>
 try{if(/^android-app:/.test(document.referrer))sessionStorage.setItem('twa','1');window.TWA=!!sessionStorage.getItem('twa')}catch(e){}
-window.VER='f7e7ab0f77ba';
-(async()=>{const V='f7e7ab0f77ba',m=document.getElementById('m'),f=document.getElementById('f'),ask=t=>{m.textContent=t;f.hidden=false};
+window.VER='a2735742bd84';
+(async()=>{const V='a2735742bd84',m=document.getElementById('m'),f=document.getElementById('f'),ask=t=>{m.textContent=t;f.hidden=false};
 const rd=s=>{const x=/#?a-([\w-]+)/.exec(s||'');if(!x)return null;try{const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));return o.k?o:null}catch(e){return null}};
 let old=null;try{old=JSON.parse(localStorage.getItem('ta-net'))}catch(e){}
 f.onsubmit=e=>{e.preventDefault();const o=rd(document.getElementById('l').value);if(!o)return m.textContent='Це не те посилання. Попросіть командира надіслати його ще раз.';go(o)};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.BIP=e});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 async function go(n){m.textContent='Завантажую...';try{
- if(n.c&&old&&old.c&&!n.t)n={...old,k:n.k,...(n.n&&{n:n.n}),...(n.d&&{d:n.d})};
+ if(n.c&&old&&old.c&&!n.t)n={...old,k:n.k,...(n.n&&{n:n.n}),...(n.d&&{d:n.d}),...(n.q&&{q:n.q})};
  const r=await fetch(V+'.bin');if(!r.ok)throw Error('net');const d=new Uint8Array(await r.arrayBuffer()),k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(n.k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
  let p;try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12)},k,d.subarray(12))}catch(e){return ask('Посилання застаріле. Попросіть командира надіслати нове.')}
  if(!window.DecompressionStream)return ask('Браузер застарілий. Оновіть браузер або систему телефону.');
