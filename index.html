@@ -14,7 +14,7 @@ async function go(n){m.textContent='Завантажую...';try{
  let p;try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12)},k,d.subarray(12))}catch(e){return ask('Посилання застаріле. Попросіть командира надіслати нове.')}
  if(!window.DecompressionStream)return ask('Браузер застарілий. Оновіть браузер або систему телефону.');
  const h=await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
- if(!n.r)n.r=location.hostname.split('.')[0]+'/training-results';
+ if(!n.r)n.r=location.hostname.split('.')[0]+'/training-resuts';
  if(old&&old.w!=n.w&&!n.c)try{localStorage.removeItem('rz1')}catch(e){}
  try{localStorage.setItem('ta-net',JSON.stringify(n))}catch(e){}
  if(/^#a-/.test(location.hash))history.replaceState(null,'',location.pathname+'#home');
