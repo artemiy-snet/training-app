@@ -4,8 +4,8 @@
 <body><main><h1>Навчання</h1><p id="m">Завантажую...</p><form id="f" hidden><label>Вставте своє посилання<textarea id="l" rows="4" autocapitalize="off" autocomplete="off"></textarea></label><button>Відкрити</button></form></main>
 <script>
 try{if(/^android-app:/.test(document.referrer))sessionStorage.setItem('twa','1');window.TWA=!!sessionStorage.getItem('twa')}catch(e){}
-window.VER='42ab44f016f0';
-(async()=>{const V='42ab44f016f0',m=document.getElementById('m'),f=document.getElementById('f'),ask=t=>{m.textContent=t;f.hidden=false},SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
+window.VER='c7b805bca436';
+(async()=>{const V='c7b805bca436',m=document.getElementById('m'),f=document.getElementById('f'),ask=t=>{m.textContent=t;f.hidden=false},SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
 const rd=s=>{const x=/#?a-([\w-]+)/.exec(s||'');if(!x)return null;try{const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));return o.k?o:null}catch(e){return null}};
 let old=null;try{old=JSON.parse(localStorage.getItem('ta-net'))}catch(e){}
 f.onsubmit=e=>{e.preventDefault();const o=rd(document.getElementById('l').value);if(!o)return m.textContent='Це не те посилання. Попросіть командира надіслати його ще раз.';enter(o)};
@@ -14,11 +14,12 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch((
 // посилання бійця одноразове: вхід лише після натискання кнопки
 function enter(n){if(n.c||!n.w){SS('ta-view',null);return go(n)}
  if(old&&old.c){n.vw=1;SS('rz1v',null);SS('ta-view',JSON.stringify(n));return go(n)}
- if(old&&old.w==n.w&&(old.j||0)==(n.j||0)){if(old.ok)n.ok=1;if(old.nw)n.nw=1;return go(n)}
+ if(n.m&&old&&old.w==n.w&&old.ok&&!old.m)return go(old);
+ if(old&&old.w==n.w&&(old.j||0)==(n.j||0)&&(old.m||'')==(n.m||'')){if(old.ok)n.ok=1;if(old.nw)n.nw=1;return go(n)}
  n.nw=1;f.hidden=true;const wv=/; wv\)|FBAN|Instagram/.test(navigator.userAgent),ios=navigator.standalone===false,b=(t,fn,o)=>{const x=document.createElement('button');x.type='button';x.textContent=t;if(o)x.style.cssText='background:transparent;color:#fff;border:2px solid #fff';x.onclick=fn;d.append(x)},d=document.createElement('div');
- m.textContent=`Вхід для бійця № ${n.w}. Посилання спрацює один раз, лише на цьому телефоні.`+(wv?' Зараз воно відкрите всередині іншої програми. Скопіюйте його і відкрийте в Chrome.':ios?' На iPhone: натисніть "Поділитися", "На Початковий екран", відкрийте іконку і вставте посилання там.':'');m.after(d);
+ m.textContent=`Вхід для бійця № ${n.w}. Посилання спрацює один раз, лише на цьому ${n.m?'пристрої. Заходьте тільки на своєму комп\'ютері':'телефоні'}.`+(wv?' Зараз воно відкрите всередині іншої програми. Скопіюйте його і відкрийте в Chrome.':ios?' На iPhone: натисніть "Поділитися", "На Початковий екран", відкрийте іконку і вставте посилання там.':'');m.after(d);
  const cp=()=>navigator.clipboard.writeText(location.origin+location.pathname+'#a-'+btoa(JSON.stringify(n)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')).then(()=>{m.textContent='Скопійовано.'+(ios?' Тепер додайте іконку і вставте посилання в ній.':' Вставте посилання в Chrome.')},()=>{});
- if(wv||ios)b('Скопіювати посилання',cp);b(wv||ios?'Усе одно увійти тут':'Увійти на цьому телефоні',()=>{d.remove();go(n)},wv||ios)}
+ if(wv||ios)b('Скопіювати посилання',cp);b(wv||ios?'Усе одно увійти тут':n.m?'Увійти на цьому пристрої':'Увійти на цьому телефоні',()=>{d.remove();go(n)},wv||ios)}
 async function go(n){m.textContent='Завантажую...';try{
  if(n.c&&old&&old.c&&!n.t)n={...old,k:n.k,...(n.n&&{n:n.n}),...(n.d&&{d:n.d}),...(n.q&&{q:n.q})};
  const r=await fetch(V+'.bin');if(!r.ok)throw Error('net');const d=new Uint8Array(await r.arrayBuffer()),k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(n.k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
