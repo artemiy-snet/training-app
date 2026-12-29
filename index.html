@@ -4,8 +4,8 @@
 <body><main><h1>Навчання</h1><p id="m">Завантажую...</p><form id="f" hidden><label>Вставте своє посилання<textarea id="l" rows="4" autocapitalize="off" autocomplete="off"></textarea></label><button>Відкрити</button></form></main>
 <script>
 try{if(/^android-app:/.test(document.referrer))sessionStorage.setItem('twa','1');window.TWA=!!sessionStorage.getItem('twa')}catch(e){}
-window.VER='c7b805bca436';
-(async()=>{const V='c7b805bca436',m=document.getElementById('m'),f=document.getElementById('f'),ask=t=>{m.textContent=t;f.hidden=false},SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
+window.VER='3464b91e9202';
+(async()=>{const V='3464b91e9202',m=document.getElementById('m'),f=document.getElementById('f'),ask=t=>{m.textContent=t;f.hidden=false},SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
 const rd=s=>{const x=/#?a-([\w-]+)/.exec(s||'');if(!x)return null;try{const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));return o.k?o:null}catch(e){return null}};
 let old=null;try{old=JSON.parse(localStorage.getItem('ta-net'))}catch(e){}
 f.onsubmit=e=>{e.preventDefault();const o=rd(document.getElementById('l').value);if(!o)return m.textContent='Це не те посилання. Попросіть командира надіслати його ще раз.';enter(o)};
@@ -20,9 +20,19 @@ function enter(n){if(n.c||!n.w){SS('ta-view',null);return go(n)}
  m.textContent=`Вхід для бійця № ${n.w}. Посилання спрацює один раз, лише на цьому ${n.m?'пристрої. Заходьте тільки на своєму комп\'ютері':'телефоні'}.`+(wv?' Зараз воно відкрите всередині іншої програми. Скопіюйте його і відкрийте в Chrome.':ios?' На iPhone: натисніть "Поділитися", "На Початковий екран", відкрийте іконку і вставте посилання там.':'');m.after(d);
  const cp=()=>navigator.clipboard.writeText(location.origin+location.pathname+'#a-'+btoa(JSON.stringify(n)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')).then(()=>{m.textContent='Скопійовано.'+(ios?' Тепер додайте іконку і вставте посилання в ній.':' Вставте посилання в Chrome.')},()=>{});
  if(wv||ios)b('Скопіювати посилання',cp);b(wv||ios?'Усе одно увійти тут':n.m?'Увійти на цьому пристрої':'Увійти на цьому телефоні',()=>{d.remove();go(n)},wv||ios)}
+// додаток: з пам'яті телефона або з мережі, з відсотками і продовженням після обриву
+async function app(){const C=await caches.open('ta-bin').catch(()=>null),f=V+'.bin',W=636830,use=async(name,r)=>{window.VER=name.slice(0,12);return new Uint8Array(await r.arrayBuffer())};
+ let r=await C?.match(f).catch(()=>null);if(r)return use(f,r);
+ const old=(await C?.keys().catch(()=>[])||[]).map(k=>k.url.split('/').pop()).filter(x=>/^[0-9a-f]{12}\.bin$/.test(x))[0],box=document.createElement('div');let stop=0,pick,parts=[],got=0;m.after(box);
+ const say=()=>{m.textContent=`Завантажую ${Math.min(99,Math.floor(got/W*100))}%. Це один раз, далі відкриється одразу.`};say();
+ const tm=setTimeout(()=>{if(old){const x=document.createElement('button');x.type='button';x.textContent='Відкрити попередню версію';x.onclick=()=>pick(1);box.append(x)}else{const x=document.createElement('p');x.textContent='Зв\'язок слабкий. Не закривайте сторінку.';box.append(x)}},7000);
+ const choice=old?new Promise(r=>pick=r):new Promise(()=>{});
+ const load=(async()=>{for(let i=0;i<30&&!stop;i++){const a=new AbortController;let t;const beat=()=>{clearTimeout(t);t=setTimeout(()=>a.abort(),15000)};try{beat();const r=await fetch(f,{signal:a.signal,cache:got?'no-store':'default',headers:got?{Range:`bytes=${got}-`}:{}});if(!r.ok)throw Error('net');if(got&&r.status!=206){parts=[];got=0}const rd=r.body.getReader();for(;;){beat();const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(!stop)say()}clearTimeout(t);if(got>=W)break}catch(e){clearTimeout(t);if(navigator.onLine===false&&!got||i>=29)throw e;await new Promise(r=>setTimeout(r,1500))}}
+  if(got!=W)throw Error('size');const d=new Uint8Array(W);let o=0;for(const p of parts){d.set(p,o);o+=p.length}try{await C?.put(f,new Response(d));if(old)await C.delete(old)}catch(e){}return d})();
+ try{const d=await Promise.race([load,choice]);if(d===1)throw 1;window.VER=V;return d}catch(e){if(old){stop=1;const r=await C.match(old);if(r)return use(old,r)}throw e}finally{clearTimeout(tm);box.remove()}}
 async function go(n){m.textContent='Завантажую...';try{
  if(n.c&&old&&old.c&&!n.t)n={...old,k:n.k,...(n.n&&{n:n.n}),...(n.d&&{d:n.d}),...(n.q&&{q:n.q})};
- const r=await fetch(V+'.bin');if(!r.ok)throw Error('net');const d=new Uint8Array(await r.arrayBuffer()),k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(n.k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+ const d=await app(),k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(n.k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
  let p;try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12)},k,d.subarray(12))}catch(e){return ask('Посилання застаріле. Попросіть командира надіслати нове.')}
  if(!window.DecompressionStream)return ask('Браузер застарілий. Оновіть браузер або систему телефону.');
  const h=await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
