@@ -4,8 +4,8 @@
 <body><main><div class="r" aria-hidden="true"></div><h1>Навчання</h1><p id="m">Завантажую...</p><form id="f" hidden><label>Вставте своє посилання<textarea id="l" rows="4" autocapitalize="off" autocomplete="off"></textarea></label><button>Відкрити</button></form></main>
 <script>
 try{if(/^android-app:/.test(document.referrer))sessionStorage.setItem('twa','1');window.TWA=!!sessionStorage.getItem('twa')}catch(e){}
-window.VER='27de96e8be29';
-(async()=>{const V='27de96e8be29',m=document.getElementById('m'),f=document.getElementById('f'),ask=t=>{m.textContent=t;f.hidden=false},SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
+window.VER='76b235deef8c';
+(async()=>{const V='76b235deef8c',m=document.getElementById('m'),f=document.getElementById('f'),ask=t=>{m.textContent=t;f.hidden=false},SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
 const rd=s=>{const x=/#?a-([\w-]+)/.exec(s||'');if(!x)return null;try{const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));return o.k?o:null}catch(e){return null}};
 let old=null;try{old=JSON.parse(localStorage.getItem('ta-net'))}catch(e){}
 f.onsubmit=e=>{e.preventDefault();const o=rd(document.getElementById('l').value);if(!o)return m.textContent='Це не те посилання. Попросіть командира надіслати його ще раз.';enter(o)};
@@ -21,7 +21,7 @@ function enter(n){if(n.c||!n.w){SS('ta-view',null);return go(n)}
  const cp=()=>navigator.clipboard.writeText(location.origin+location.pathname+'#a-'+btoa(JSON.stringify(n)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')).then(()=>{m.textContent='Скопійовано.'+(ios?' Тепер додайте іконку і вставте посилання в ній.':' Вставте посилання в Chrome.')},()=>{});
  if(wv||ios)b('Скопіювати посилання',cp);b(wv||ios?'Усе одно увійти тут':n.m?'Увійти на цьому пристрої':'Увійти на цьому телефоні',()=>{d.remove();go(n)},wv||ios)}
 // додаток: з пам'яті телефона або з мережі, з відсотками і продовженням після обриву
-async function app(){const C=await caches.open('ta-bin').catch(()=>null),f=V+'.bin',W=729938,use=async(name,r)=>{window.VER=name.slice(0,12);return new Uint8Array(await r.arrayBuffer())};
+async function app(){const C=await caches.open('ta-bin').catch(()=>null),f=V+'.bin',W=730446,use=async(name,r)=>{window.VER=name.slice(0,12);return new Uint8Array(await r.arrayBuffer())};
  let r=await C?.match(f).catch(()=>null);if(r)return use(f,r);
  const old=(await C?.keys().catch(()=>[])||[]).map(k=>k.url.split('/').pop()).filter(x=>/^[0-9a-f]{12}\.bin$/.test(x))[0],box=document.createElement('div');let stop=0,pick,parts=[],got=0;m.after(box);
  const say=()=>{m.textContent=`Завантажую ${Math.min(99,Math.floor(got/W*100))}%. Це один раз, далі відкриється одразу.`};say();
@@ -38,9 +38,9 @@ async function go(n){m.textContent='Завантажую...';try{
  const h=await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
  if(n.c&&!n.d&&old&&old.d)n.d=old.d;
  if(!n.r)n.r=location.hostname.split('.')[0]+'/training-resuts';
- if(!n.vw){if(!n.c)try{const s=JSON.parse(localStorage.getItem('rz1'));if(old&&old.w!=n.w||s&&s.me&&s.me!=n.w)localStorage.removeItem('rz1')}catch(e){}
+ if(!n.vw&&!n.own){if(!n.c)try{const s=JSON.parse(localStorage.getItem('rz1'));if(old&&old.w!=n.w||s&&s.me&&s.me!=n.w)localStorage.removeItem('rz1')}catch(e){}
  try{localStorage.setItem('ta-net',JSON.stringify(n))}catch(e){}}
  if(/^#a-/.test(location.hash))history.replaceState(null,'',location.pathname+'#home');
  window.NET=n;document.open();document.write(h);document.close()}catch(e){ask(navigator.onLine===false?'Немає інтернету. Відкрийте один раз з інтернетом, далі працюватиме без нього.':'Не вдалося завантажити. Спробуйте ще раз.')}}
-const h=rd(location.hash);if(h)return enter(h);let v=null;try{v=old&&old.c&&JSON.parse(SS('ta-view'))}catch(e){}if(v){v.vw=1;return go(v)}const ms=SS('ta-msg');SS('ta-msg',null);old?go(old):ask(ms||'Вставте особисте посилання, яке надіслав командир.')})();
+const h=rd(location.hash);if(h)return enter(h);let v=null;try{v=old&&old.c&&JSON.parse(SS('ta-view'))}catch(e){}if(v){if(!v.own)v.vw=1;return go(v)}const ms=SS('ta-msg');SS('ta-msg',null);old?go(old):ask(ms||'Вставте особисте посилання, яке надіслав командир.')})();
 </script></body></html>
